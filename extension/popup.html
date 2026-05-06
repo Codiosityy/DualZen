@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen BrowserSync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="url(#grad2)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="22">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+            <linearGradient id="grad2" x1="2" y1="17" x2="22" y2="22">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>BrowserSync</h1>
+      </div>
+      <div class="version">v1.0</div>
+    </header>
+
+    <!-- Status Cards -->
+    <section class="status-section">
+      <!-- Drive Connection -->
+      <div class="card card-drive" id="driveCard">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 12H7V20H17V12H22L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="card-content">
+          <span class="card-label">Google Drive</span>
+          <span class="card-value" id="driveStatus">Checking...</span>
+        </div>
+        <div class="card-badge" id="driveBadge">
+          <span class="dot dot-checking"></span>
+        </div>
+      </div>
+
+      <!-- Session Info -->
+      <div class="card card-session" id="sessionCard">
+        <div class="card-content-grid">
+          <div class="stat">
+            <span class="stat-value" id="tabCount">—</span>
+            <span class="stat-label">Tabs</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="spaceCount">—</span>
+            <span class="stat-label">Spaces</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="pinnedCount">—</span>
+            <span class="stat-label">Pinned</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace List -->
+      <div class="card card-workspaces" id="workspacesCard">
+        <div class="card-label">Workspaces</div>
+        <div class="workspace-list" id="workspaceList">
+          <div class="workspace-item placeholder">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="actions-section">
+      <button class="btn btn-export" id="btnExport" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M21 15V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Export to Drive</span>
+      </button>
+      <button class="btn btn-live-import" id="btnLiveImport" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2H6C4.9 2 4 2.9 4 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9 15L12 18L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 12V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Live Import</span>
+      </button>
+    </section>
+
+    <!-- Status Bar -->
+    <footer class="footer">
+      <div class="status-message" id="statusMessage">Connecting to native host...</div>
+      <div class="last-sync" id="lastSync"></div>
+    </footer>
+
+    <!-- Progress Overlay -->
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay-content">
+        <div class="spinner"></div>
+        <div class="overlay-text" id="overlayText">Processing...</div>
+      </div>
+    </div>
+
+    <!-- Confirm Dialog Overlay -->
+    <div class="overlay" id="confirmOverlay" hidden>
+      <div class="confirm-dialog">
+        <div class="confirm-title">Live Import</div>
+        <div class="confirm-body">
+          <p>This will:</p>
+          <ul>
+            <li>Create any missing workspaces</li>
+            <li>Open tabs not already open</li>
+            <li>Tabs load lazily (no memory until clicked)</li>
+          </ul>
+        </div>
+        <div class="confirm-actions">
+          <button class="btn btn-confirm-cancel" id="confirmCancel">Cancel</button>
+          <button class="btn btn-confirm-ok" id="confirmOk">Import</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

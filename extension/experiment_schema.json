@@ -1,0 +1,121 @@
+[
+  {
+    "namespace": "zenSync",
+    "description": "Privileged API for Zen BrowserSync — workspace and tab management via chrome context.",
+    "functions": [
+      {
+        "name": "getWorkspaces",
+        "type": "function",
+        "description": "Get all current Zen workspaces.",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "getOpenTabUrls",
+        "type": "function",
+        "description": "Get all currently open tab URLs grouped by workspace UUID.",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "createWorkspace",
+        "type": "function",
+        "description": "Create a new Zen workspace if it doesn't already exist.",
+        "async": true,
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Workspace name"
+          },
+          {
+            "name": "icon",
+            "type": "string",
+            "optional": true,
+            "description": "Icon URL (SVG) or emoji"
+          },
+          {
+            "name": "uuid",
+            "type": "string",
+            "optional": true,
+            "description": "UUID to assign (for matching source workspaces)"
+          }
+        ]
+      },
+      {
+        "name": "openTabsInWorkspace",
+        "type": "function",
+        "description": "Open tabs in a workspace with folder support. Switches to workspace, creates folders with their tabs inside, then creates remaining tabs.",
+        "async": true,
+        "parameters": [
+          {
+            "name": "workspaceUuid",
+            "type": "string",
+            "description": "Target workspace UUID"
+          },
+          {
+            "name": "tabs",
+            "type": "array",
+            "description": "Array of tab objects to open",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "Tab URL"
+                },
+                "title": {
+                  "type": "string",
+                  "optional": true,
+                  "description": "Tab title"
+                },
+                "pinned": {
+                  "type": "boolean",
+                  "optional": true,
+                  "description": "Whether the tab should be pinned"
+                },
+                "groupId": {
+                  "type": "string",
+                  "optional": true,
+                  "description": "Folder/group ID this tab belongs to"
+                }
+              },
+              "required": ["url"],
+              "additionalProperties": true
+            }
+          },
+          {
+            "name": "folders",
+            "type": "array",
+            "optional": true,
+            "description": "Folder definitions for this workspace",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "collapsed": { "type": "boolean", "optional": true },
+                "saveOnWindowClose": { "type": "boolean", "optional": true }
+              },
+              "required": ["id", "name"],
+              "additionalProperties": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "switchToWorkspace",
+        "type": "function",
+        "description": "Switch to a specific workspace by UUID.",
+        "async": true,
+        "parameters": [
+          {
+            "name": "uuid",
+            "type": "string",
+            "description": "Workspace UUID to switch to"
+          }
+        ]
+      }
+    ]
+  }
+]

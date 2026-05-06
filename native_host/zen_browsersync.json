@@ -1,0 +1,9 @@
+{
+  "name": "zen_browsersync",
+  "description": "Zen BrowserSync - Native messaging host for tab sync via Google Drive",
+  "path": "C:\\Personal\\codes\\Projects\\Dual_Boot_BrowserSync\\native_host\\zen_browsersync_wrapper.bat",
+  "type": "stdio",
+  "allowed_extensions": [
+    "zen-browsersync@cody"
+  ]
+}

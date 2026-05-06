@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+.env
+.venv
+venv/
+ENV/
+
+# Credentials & Tokens (CRITICAL - never commit)
+native_host/credentials.json
+native_host/token.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug/Data files (local analysis only)
+full_workspace_map.json
+session_structure.json
+analyze_*.py
+decode_session.py
+deep_analysis.py
+test_*.py
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
