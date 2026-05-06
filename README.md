@@ -95,13 +95,29 @@ This opens your browser for Google sign-in. After granting access, a `token.json
 
 ### 5. Install the Extension in Zen Browser
 
+#### Option A: Permanent Installation (Recommended)
+
+1. Zip the `extension/` folder into a file named `dualzen.zip`
+   - On Windows: Right-click the folder → Send to → Compressed (zip)
+   - Make sure the `manifest.json` is at the root of the zip, not in a subfolder
+2. Open Zen Browser
+3. Navigate to `about:addons`
+4. Click the **gear icon** (Tools for all add-ons)
+5. Select **"Install Add-on From File..."**
+6. Select your `dualzen.zip` file
+7. Click **"Add"** to confirm permissions
+
+The extension icon will appear in your toolbar and persist across browser restarts.
+
+#### Option B: Temporary Installation (Quick Test)
+
 1. Open Zen Browser
 2. Navigate to `about:debugging#/runtime/this-firefox`
 3. Click **"Load Temporary Add-on..."**
 4. Navigate to the `extension/` folder
 5. Select `manifest.json`
 
-The extension icon should appear in your toolbar.
+> ⚠️ **Note**: Temporary add-ons are removed when Zen Browser closes. Use Option A for permanent installation.
 
 ## Usage
 
